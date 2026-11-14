@@ -24,7 +24,7 @@ def run_demo():
     user.email = "valid_admin2026@cloud.corp"
     print("Оновлений email успішно прийнято:", user.email)
 
-    print("\nПеревірка класу Admin (Наслідування)")
+    print("\nПеревірка класу Admin")
     admin = Admin("root_master", "sec_admin@vault.net")
     admin.set_password("MasterPass_2026")
     admin.grant_permission("READ_CONFIDENTIAL")
@@ -34,7 +34,7 @@ def run_demo():
     admin.revoke_permission("DEPLOY_GATE")
     print("Чи має право 'DEPLOY_GATE' після відкликання?:", admin.has_permission("DEPLOY_GATE"))
 
-    print("\nАутентифікація через UserAccount (Композиція)")
+    print("\nАутентифікація через UserAccount")
     audit = AuditLog()
     account = UserAccount(user=user, audit_log=audit)
 

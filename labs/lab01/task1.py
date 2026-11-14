@@ -66,9 +66,9 @@ def task1():
         return "Слабкий"
 
     print(f"{STUDENT_NAME} {GROUP_NAME} {VARIANT_NUMBER}")
-    print("-" * 65)
+    print("-" * 70)
     print(f"{'Пароль':<20} | {'Довжина':<8} | {'Статус':<15}")
-    print("-" * 65)
+    print("-" * 70)
 
     for password in all_passwords:
         status = check_password(password)

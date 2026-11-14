@@ -18,15 +18,16 @@ def get_category_by_id(cat_id: int) -> dict[str, Any] | None:
 
 def create_category(name: str) -> dict[str, Any]:
     with closing(get_connection()) as conn:
-        with conn:
-            cursor = conn.execute("INSERT INTO categories (name) VALUES (?)", (name,))
-            cat_id = cursor.lastrowid
+        cursor = conn.execute("INSERT INTO categories (name) VALUES (?)", (name,))
+        conn.commit()
+        cat_id = cursor.lastrowid
         return {"id": cat_id, "name": name}
 
 
 def delete_category(cat_id: int) -> None:
-    with closing(get_connection()) as conn, conn:
+    with closing(get_connection()) as conn:
         conn.execute("DELETE FROM categories WHERE id = ?", (cat_id,))
+        conn.commit()
 
 
 def get_records(
@@ -86,7 +87,7 @@ def create_record(data: dict[str, Any]) -> dict[str, Any]:
         INSERT INTO records (code, title, category_id, value, status)
         VALUES (?, ?, ?, ?, ?)
     """
-    with closing(get_connection()) as conn, conn:
+    with closing(get_connection()) as conn:
         cursor = conn.execute(
             query,
             (
@@ -97,6 +98,7 @@ def create_record(data: dict[str, Any]) -> dict[str, Any]:
                 data["status"],
             ),
         )
+        conn.commit()
         record_id = cursor.lastrowid
 
     record = get_record_by_id(record_id)

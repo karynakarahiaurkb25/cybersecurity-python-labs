@@ -79,9 +79,7 @@ def task2():
 
     print(f"{STUDENT_NAME} {GROUP_NAME} {VARIANT_NUMBER}")
     print("-" * 70)
-    print(
-        f"{'№':<3} | {'Ресурс':<26} | {'Рівень(код)':<13} | {'Рівень(назва)':<20}"
-    )
+    print(f"{'№':<3} | {'Ресурс':<26} | {'Рівень(код)':<13} | {'Рівень(назва)':<20}")
     print("-" * 70)
     for i, (res_name, res_lvl) in enumerate(resources, 1):
         lvl_name = get_level(res_lvl)
@@ -98,6 +96,6 @@ def task2():
 
             print(f"user={username:<18} resource={res_name:<24} -> {result}")
 
+
 if __name__ == "__main__":
     task2()
-

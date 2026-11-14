@@ -81,3 +81,8 @@ labs/lab02/
 ```powershell
 python -m labs.lab02.task02 --mail-log labs/lab02/data/data_v12/mail_headers.log --suspicious-keywords labs/lab02/data/data_v12/suspicious_keywords.txt --out-csv labs/lab02/data/data_v12/phishing_report.csv
 ```
+
+### Запуск аналізу з увімкненим режимом налагодження (DEBUG)
+```powershell
+python -m labs.lab02.task02 --mail-log labs/lab02/data/data_v12/mail_headers.log --suspicious-keywords labs/lab02/data/data_v12/suspicious_keywords.txt --out-csv labs/lab02/data/data_v12/phishing_report.csv --debug
+```

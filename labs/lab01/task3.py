@@ -4,7 +4,7 @@ import hashlib
 import json
 import os
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../")))
 from shared.student import GROUP_NAME, STUDENT_NAME, VARIANT_NUMBER
@@ -18,7 +18,6 @@ def task3():
     LOG_JSON_PATH = os.path.join(DATA_DIR, "log.json")
 
     MIN_PASSWORD_LENGTH = 8
-    HASH_ALGORITHM = "md5"
 
     SALT = str(VARIANT_NUMBER).zfill(5)
 
@@ -40,7 +39,7 @@ def task3():
     def log_event(func):
         @functools.wraps(func)
         def wrapper(*args, **kwargs):
-            username = (args[0] if len(args) > 0 else kwargs.get("username", "unknown"))
+            username = args[0] if len(args) > 0 else kwargs.get("username", "unknown")
 
             result = "failure"
             try:
@@ -52,19 +51,28 @@ def task3():
                 result = "failure"
                 raise
             finally:
+                safe_args = [args[0]] if len(args) > 0 else []
+                safe_kwargs = {
+                    k: v
+                    for k, v in kwargs.items()
+                    if k not in ("password", "users_list")
+                }
                 log_record = {
                     "event": "login",
                     "user": username,
                     "result": result,
-                    "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                    "args": [arg for arg in args],
-                    "kwargs": {k: v for k, v in kwargs.items() if k != "password"},
+                    "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+                    "args": safe_args,
+                    "kwargs": safe_kwargs,
                 }
 
                 try:
                     os.makedirs(DATA_DIR, exist_ok=True)
                     existing_logs = []
-                    if os.path.exists(LOG_JSON_PATH) and os.path.getsize(LOG_JSON_PATH) > 0:
+                    if (
+                        os.path.exists(LOG_JSON_PATH)
+                        and os.path.getsize(LOG_JSON_PATH) > 0
+                    ):
                         with open(LOG_JSON_PATH, mode="r", encoding="utf_8") as jf:
                             try:
                                 existing_logs = json.load(jf)
@@ -75,9 +83,7 @@ def task3():
 
                     existing_logs.append(log_record)
                     with open(LOG_JSON_PATH, mode="w", encoding="utf_8") as jf:
-                        json.dump(
-                            existing_logs, jf, ensure_ascii=False, indent=4
-                        )
+                        json.dump(existing_logs, jf, ensure_ascii=False, indent=4)
 
                 except (OSError, PermissionError) as log_error:
                     print(log_error)
@@ -99,12 +105,9 @@ def task3():
                 writer.writerow([u_name, pass_hash])
 
     def read_users():
-        users_list = []
         with open(USERS_CSV_PATH, mode="r", encoding="utf_8") as csvfile:
             reader = csv.DictReader(csvfile)
-            for row in reader:
-                users_list.append(row)
-        return users_list
+            return list(reader)
 
     @log_event
     def login(username, password, users_list):
