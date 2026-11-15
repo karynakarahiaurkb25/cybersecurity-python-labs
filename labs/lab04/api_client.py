@@ -30,6 +30,7 @@ def fetch_response(cve_id: str) -> Any:
         timeout=TIMEOUT,
         allow_redirects=False,
     )
+
     response.raise_for_status()
     if response.status_code != 200:
         raise UnexpectedStatusError(response.status_code)

@@ -7,21 +7,8 @@ class DataError(ValueError):
 
 
 RULES: dict[int, tuple[float, str, str]] = {
-    1: (7.0, "attackVector", "NETWORK"),
-    2: (8.0, "attackComplexity", "LOW"),
-    3: (7.0, "privilegesRequired", "NONE"),
-    4: (8.0, "userInteraction", "NONE"),
-    5: (7.0, "confidentialityImpact", "HIGH"),
-    6: (7.0, "integrityImpact", "HIGH"),
-    7: (7.0, "availabilityImpact", "HIGH"),
-    8: (9.0, "scope", "CHANGED"),
-    9: (5.0, "attackVector", "LOCAL"),
-    10: (6.0, "privilegesRequired", "LOW"),
-    11: (6.0, "userInteraction", "REQUIRED"),
     12: (6.0, "confidentialityImpact", "LOW"),
-    13: (6.0, "integrityImpact", "LOW"),
-    14: (6.0, "availabilityImpact", "LOW"),
-    15: (8.0, "attackComplexity", "HIGH"),
+
 }
 
 ALLOWED: dict[str, tuple[str, ...]] = {
